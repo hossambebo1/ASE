@@ -1,114 +1,134 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr" id="htmlTag">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منيو كافيه آيس (ACE)</title>
-    <!-- خط Cairo المميز -->
+    <title>ACE Cafe Menu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- أيقونات Font Awesome للـ Categories -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- تضمين Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
-        body {
-            font-family: 'Cairo', sans-serif;
+        :root {
+            font-family: 'Inter', 'Cairo', sans-serif;
         }
     </style>
 </head>
 
-<body class="bg-gray-50 text-gray-900 antialiased min-h-screen pb-8">
+<body class="bg-white text-black antialiased min-h-screen pb-8 transition-colors duration-300">
 
-    <!-- الهيدر (Header) -->
-    <header class="bg-amber-950 text-white p-6 rounded-b-3xl shadow-lg relative overflow-hidden text-center">
-        <div class="relative z-20">
-            <span
-                class="bg-emerald-500/20 text-emerald-300 text-xs font-medium px-3 py-1 rounded-full mb-2 inline-block">مفتوح
-                الآن</span>
-            <h1 class="text-3xl font-bold">☕ كافيه آيس (ACE)</h1>
-            <p class="text-gray-200 text-sm mt-1">القهوة المختصة والمشروبات الفاخرة</p>
+    <header class="bg-black text-white p-6 rounded-b-3xl shadow-xs relative overflow-hidden text-center">
+        <button id="langBtn" onclick="toggleLanguage()"
+            class="absolute top-6 right-6 bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/20 transition-all cursor-pointer">
+            العربية
+        </button>
+
+        <div class="mt-4">
+            <span id="statusBadge"
+                class="bg-zinc-800 text-zinc-300 text-xs font-medium px-3 py-1 rounded-full mb-2 inline-block">Open
+                Now</span>
+            <h1 id="mainTitle" class="text-3xl font-bold tracking-tight">☕ ACE Cafe</h1>
+            <p id="mainDesc" class="text-zinc-400 text-sm mt-1">Specialty Coffee & Premium Drinks</p>
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
     <main class="max-w-md mx-auto px-4 mt-6">
 
-        <!-- زر العودة للأقسام -->
         <button id="backBtn"
-            class="hidden mb-4 bg-white hover:bg-gray-100 text-amber-950 border border-gray-200 px-4 py-2 rounded-xl shadow-xs font-semibold flex items-center gap-2 transition-all">
-            <i class="fas fa-chevron-right text-xs"></i> العودة للأقسام الرئيسية
+            class="hidden mb-4 bg-zinc-100 hover:bg-zinc-200 text-black px-4 py-2 rounded-xl font-semibold flex items-center gap-2 transition-all cursor-pointer">
+            <i id="backIcon" class="fas fa-chevron-left text-xs"></i> <span id="backText">Back to Main Categories</span>
         </button>
 
-        <!-- عنوان الصفحة المتغير -->
-        <h2 id="pageTitle" class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-            <span class="w-1.5 h-6 bg-amber-600 rounded-full"></span>
-            الأقسام الرئيسية
+        <h2 id="pageTitle" class="text-xl font-bold text-black mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-6 bg-black rounded-full"></span>
+            <span id="titleText">Main Categories</span>
         </h2>
 
-        <!-- حاوية الأقسام الرئيسية (Categories) -->
         <div id="categoriesGrid" class="grid grid-cols-2 gap-4">
-            <!-- جاري التحميل بالـ JavaScript -->
         </div>
 
-        <!-- حاوية الأصناف (Items) -->
         <div id="itemsList" class="hidden flex flex-col gap-3">
-            <!-- جاري العرض بالـ JavaScript عند الضغط -->
         </div>
 
     </main>
 
     <script>
-        // 1. قاعدة بيانات المنتجات الحقيقية المستخرجة من نظام كافيه ACE
+        // 1. الترجمات الثابتة لعناصر التحكم في المنيو
+        const localize = {
+            ar: {
+                status: "مفتوح الآن",
+                title: "☕ كافيه آيس (ACE)",
+                desc: "القهوة المختصة والمشروبات الفاخرة",
+                back: "العودة للأقسام الرئيسية",
+                mainTitle: "الأقسام الرئيسية",
+                categories: {
+                    "قهوة تركي": "قهوة تركي",
+                    "مشروبات ساخنة": "مشروبات ساخنة",
+                    "اسبريسو ساخن": "اسبريسو ساخن",
+                    "قهوة مثلجة": "قهوة مثلجة",
+                    "ميلك شيك": "ميلك شيك",
+                    "مشروبات ماتشا": "مشروبات ماتشا",
+                    "آيس كريم سوفت": "آيس كريم سوفت"
+                }
+            },
+            en: {
+                status: "Open Now",
+                title: "☕ ACE Cafe",
+                desc: "Specialty Coffee & Premium Drinks",
+                back: "Back to Main Categories",
+                mainTitle: "Main Categories",
+                categories: {
+                    "قهوة تركي": "Turkish Coffee",
+                    "مشروبات ساخنة": "Hot Drinks",
+                    "اسبريسو ساخن": "Hot Espresso",
+                    "قهوة مثلجة": "Iced Coffee",
+                    "ميلك شيك": "Milkshake",
+                    "مشروبات ماتشا": "Matcha Drinks",
+                    "آيس كريم سوفت": "Soft Ice Cream"
+                }
+            }
+        };
+
+        // 2. قائمة المنتجات الحقيقية مضافاً إليها الاسم بالإنجليزي
         const menuProducts = [
-            // قسم قهوة تركي
-            { name: "قهوة تركي", price: 35, category: "قهوة تركي", icon: "fa-mug-hot" },
-            { name: "قهوة تركي دبل", price: 45, category: "قهوة تركي", icon: "fa-mug-hot" },
-            { name: "قهوة تركي نوتيلا", price: 65, category: "قهوة تركي", icon: "fa-mug-hot" },
-            { name: "قهوة إيس (ACE)", price: 45, category: "قهوة تركي", icon: "fa-mug-hot" },
+            { nameAr: "قهوة تركي", nameEn: "Turkish Coffee", price: 35, category: "قهوة تركي" },
+            { nameAr: "قهوة تركي دبل", nameEn: "Double Turkish Coffee", price: 45, category: "قهوة تركي" },
+            { nameAr: "قهوة تركي نوتيلا", nameEn: "Nutella Turkish Coffee", price: 65, category: "قهوة تركي" },
+            { nameAr: "قهوة إيس (ACE)", nameEn: "ACE Turkish Coffee", price: 45, category: "قهوة تركي" },
 
-            // قسم مشروبات ساخنة
-            { name: "شاي", price: 25, category: "مشروبات ساخنة", icon: "fa-mug-saucer" },
-            { name: "شاي فواكه", price: 25, category: "مشروبات ساخنة", icon: "fa-mug-saucer" },
-            { name: "شاي أخضر", price: 25, category: "مشروبات ساخنة", icon: "fa-mug-saucer" },
-            { name: "شاي بحليب", price: 40, category: "مشروبات ساخنة", icon: "fa-mug-saucer" },
-            { name: "سحلب ساده", price: 60, category: "مشروبات ساخنة", icon: "fa-bowl-food" },
-            { name: "سحلب أوريو", price: 70, category: "مشروبات ساخنة", icon: "fa-bowl-food" },
-            { name: "سحلب مكسرات", price: 70, category: "مشروبات ساخنة", icon: "fa-bowl-food" },
+            { nameAr: "شاي", nameEn: "Tea", price: 25, category: "مشروبات ساخنة" },
+            { nameAr: "شاي فواكه", nameEn: "Fruits Tea", price: 25, category: "مشروبات ساخنة" },
+            { nameAr: "شاي أخضر", nameEn: "Green Tea", price: 25, category: "مشروبات ساخنة" },
+            { nameAr: "شاي بحليب", nameEn: "Tea with Milk", price: 40, category: "مشروبات ساخنة" },
+            { nameAr: "سحلب ساده", nameEn: "Plain Sahlab", price: 60, category: "مشروبات ساخنة" },
+            { nameAr: "سحلب أوريو", nameEn: "Oreo Sahlab", price: 70, category: "مشروبات ساخنة" },
 
-            // قسم اسبريسو ساخن
-            { name: "هوت لاتيه (وسط)", price: 55, category: "اسبريسو ساخن", icon: "fa-coffee" },
-            { name: "هوت لاتيه (كبير)", price: 65, category: "اسبريسو ساخن", icon: "fa-coffee" },
-            { name: "هوت كراميل لاتيه", price: 70, category: "اسبريسو ساخن", icon: "fa-coffee" },
-            { name: "هوت سبانيش لاتيه", price: 75, category: "اسبريسو ساخن", icon: "fa-coffee" },
-            { name: "أمريكانو", price: 60, category: "اسبريسو ساخن", icon: "fa-coffee" },
-            { name: "كابتشينو", price: 60, category: "اسبريسو ساخن", icon: "fa-coffee" },
-            { name: "اسبريسو دبل", price: 50, category: "اسبريسو ساخن", icon: "fa-mug-hot" },
+            { nameAr: "هوت لاتيه (وسط)", nameEn: "Hot Latte (Medium)", price: 55, category: "اسبريسو ساخن" },
+            { nameAr: "هوت لاتيه (كبير)", nameEn: "Hot Latte (Large)", price: 65, category: "اسبريسو ساخن" },
+            { nameAr: "هوت كراميل لاتيه", nameEn: "Hot Caramel Latte", price: 70, category: "اسبريسو ساخن" },
+            { nameAr: "هوت سبانيش لاتيه", nameEn: "Hot Spanish Latte", price: 75, category: "اسبريسو ساخن" },
+            { nameAr: "أمريكانو", nameEn: "Americano", price: 60, category: "اسبريسو ساخن" },
 
-            // قسم قهوة مثلجة
-            { name: "آيس لاتيه", price: 70, category: "قهوة مثلجة", icon: "fa-glass-water" },
-            { name: "آيس كراميل لاتيه", price: 75, category: "قهوة مثلجة", icon: "fa-glass-water" },
-            { name: "آيس موكا", price: 85, category: "قهوة مثلجة", icon: "fa-glass-water" },
-            { name: "آيس سبانيش لاتيه", price: 90, category: "قهوة مثلجة", icon: "fa-glass-water" },
+            { nameAr: "آيس لاتيه", nameEn: "Iced Latte", price: 70, category: "قهوة مثلجة" },
+            { nameAr: "آيس كراميل لاتيه", nameEn: "Iced Caramel Latte", price: 75, category: "قهوة مثلجة" },
+            { nameAr: "آيس موكا", nameEn: "Iced Mocha", price: 85, category: "قهوة مثلجة" },
+            { nameAr: "آيس سبانيش لاتيه", nameEn: "Iced Spanish Latte", price: 90, category: "قهوة مثلجة" },
 
-            // قسم ميلك شيك
-            { name: "ميلك شيك فانيليا", price: 90, category: "ميلك شيك", icon: "fa-whiskey-glass" },
-            { name: "ميلك شيك شيكولاتة", price: 95, category: "ميلك شيك", icon: "fa-whiskey-glass" },
-            { name: "ميلك شيك أوريو", price: 95, category: "ميلك شيك", icon: "fa-whiskey-glass" },
-            { name: "ميلك شيك لوتس", price: 95, category: "ميلك شيك", icon: "fa-whiskey-glass" },
+            { nameAr: "ميلك شيك فانيليا", nameEn: "Vanilla Milkshake", price: 90, category: "ميلك شيك" },
+            { nameAr: "ميلك شيك شيكولاتة", nameEn: "Chocolate Milkshake", price: 95, category: "ميلك شيك" },
+            { nameAr: "ميلك شيك أوريو", nameEn: "Oreo Milkshake", price: 95, category: "ميلك شيك" },
 
-            // قسم ماتشا
-            { name: "ماتشا كلاسيك", price: 110, category: "مشروبات ماتشا", icon: "fa-leaf" },
-            { name: "ماتشا سولتيد كراميل", price: 120, category: "مشروبات ماتشا", icon: "fa-leaf" },
+            { nameAr: "ماتشا كلاسيك", nameEn: "Classic Matcha", price: 110, category: "مشروبات ماتشا" },
+            { nameAr: "ماتشا سولتيد كراميل", nameEn: "Salted Caramel Matcha", price: 120, category: "مشروبات ماتشا" },
 
-            // قسم آيس كريم
-            { name: "آيس كريم فانيليا", price: 50, category: "آيس كريم سوفت", icon: "fa-ice-cream" },
-            { name: "آيس كريم شيكولاتة", price: 50, category: "آيس كريم سوفت", icon: "fa-ice-cream" }
+            { nameAr: "آيس كريم فانيليا", nameEn: "Vanilla Ice Cream", price: 50, category: "آيس كريم سوفت" },
+            { nameAr: "آيس كريم شيكولاتة", nameEn: "Chocolate Ice Cream", price: 50, category: "آيس كريم سوفت" }
         ];
 
-        // 2. خريطة الأيقونات المخصصة لكل قسم لتظهر بشكل مميز
         const categoryIcons = {
             "قهوة تركي": "fa-mug-hot",
             "مشروبات ساخنة": "fa-mug-saucer",
@@ -119,55 +139,103 @@
             "آيس كريم سوفت": "fa-ice-cream"
         };
 
-        // استدعاء عناصر الواجهة
+        // بيبو، هنا غيرنا البداية لتكون إنجليزي الافتراضية
+        let currentLang = 'en';
+        let activeCategory = null;
+
+        // عناصر واجهة المستخدم
+        const htmlTag = document.getElementById('htmlTag');
+        const langBtn = document.getElementById('langBtn');
+        const statusBadge = document.getElementById('statusBadge');
+        const mainTitle = document.getElementById('mainTitle');
+        const mainDesc = document.getElementById('mainDesc');
+        const backBtn = document.getElementById('backBtn');
+        const backText = document.getElementById('backText');
+        const backIcon = document.getElementById('backIcon');
+        const titleText = document.getElementById('titleText');
         const categoriesGrid = document.getElementById('categoriesGrid');
         const itemsList = document.getElementById('itemsList');
-        const backBtn = document.getElementById('backBtn');
-        const pageTitle = document.getElementById('pageTitle');
 
-        // 3. دالة استخراج الأقسام الفريدة وبنائها في الصفحة تلقائياً
+        // دالة تبديل اللغة
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+
+            // تحديث خصائص الاتجاه واللغة في الـ HTML
+            htmlTag.setAttribute('lang', currentLang);
+            htmlTag.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+            // تحديث نصوص الواجهة الثابتة والزرار
+            langBtn.innerText = currentLang === 'en' ? 'العربية' : 'EN';
+            statusBadge.innerText = localize[currentLang].status;
+            mainTitle.innerText = localize[currentLang].title;
+            mainDesc.innerText = localize[currentLang].desc;
+            backText.innerText = localize[currentLang].back;
+
+            // تعديل اتجاه سهم الرجوع حسب اللغة
+            if (currentLang === 'ar') {
+                backIcon.className = "fas fa-chevron-right text-xs";
+            } else {
+                backIcon.className = "fas fa-chevron-left text-xs";
+            }
+
+            // إعادة بناء القوائم بناءً على اللغة الجديدة
+            if (itemsList.classList.contains('hidden')) {
+                initMenu();
+            } else {
+                showCategoryItems(activeCategory);
+            }
+        }
+
+        // بناء الأقسام الرئيسية بالألوان الجديدة (أسود وأبيض)
         function initMenu() {
-            // استخراج الأقسام بدون تكرار
-            const uniqueCategories = [...new Set(menuProducts.map(p => p.category))];
+            itemsList.classList.add('hidden');
+            backBtn.classList.add('hidden');
+            categoriesGrid.classList.remove('hidden');
+            titleText.innerText = localize[currentLang].mainTitle;
 
-            categoriesGrid.innerHTML = ''; // تنظيف الحاوية
+            const uniqueCategories = [...new Set(menuProducts.map(p => p.category))];
+            categoriesGrid.innerHTML = '';
 
             uniqueCategories.forEach(cat => {
-                const iconClass = categoryIcons[cat] || "fa-utensils"; // أيقونة افتراضية لو مش موجودة
+                const iconClass = categoryIcons[cat] || "fa-utensils";
+                const catNameTranslated = localize[currentLang].categories[cat] || cat;
 
                 const catCard = `
-                    <div onclick="showCategoryItems('${cat}')" class="bg-white rounded-2xl p-5 shadow-xs border border-gray-100 flex flex-col items-center justify-center gap-3 text-center hover:border-amber-300 hover:shadow-md transition-all cursor-pointer group">
-                        <i class="fas ${iconClass} text-amber-700 text-4xl group-hover:scale-110 transition-transform"></i>
-                        <h3 class="font-bold text-amber-950 text-sm md:text-base">${cat}</h3>
+                    <div onclick="showCategoryItems('${cat}')" class="bg-white rounded-2xl p-6 border-2 border-zinc-100 flex flex-col items-center justify-center gap-3 text-center hover:border-black active:border-black transition-all cursor-pointer group shadow-xs">
+                        <i class="fas ${iconClass} text-black text-4xl group-hover:scale-105 transition-transform"></i>
+                        <h3 class="font-bold text-black text-sm md:text-base">${catNameTranslated}</h3>
                     </div>
                 `;
                 categoriesGrid.innerHTML += catCard;
             });
         }
 
-        // 4. دالة عرض أصناف القسم المضغوط عليه
+        // عرض منتجات القسم باللغة المحددة
         function showCategoryItems(categoryName) {
+            activeCategory = categoryName;
             categoriesGrid.classList.add('hidden');
             itemsList.classList.remove('hidden');
             backBtn.classList.remove('hidden');
-            pageTitle.innerHTML = `<span class="w-1.5 h-6 bg-amber-600 rounded-full"></span> ${categoryName}`;
 
-            // فلترة المنتجات اللي تبع القسم ده بس
+            const catNameTranslated = localize[currentLang].categories[categoryName] || categoryName;
+            titleText.innerText = catNameTranslated;
+
             const filteredItems = menuProducts.filter(p => p.category === categoryName);
-
-            itemsList.innerHTML = ''; // تنظيف القائمة
+            itemsList.innerHTML = '';
 
             filteredItems.forEach(item => {
-                const itemIcon = item.icon || "fa-mug-hot";
+                const itemName = currentLang === 'ar' ? item.nameAr : item.nameEn;
+                const iconClass = categoryIcons[categoryName] || "fa-coffee";
+
                 const itemCard = `
-                    <div class="bg-white rounded-2xl p-4 flex gap-4 shadow-xs border border-gray-100 hover:border-amber-300 transition-all items-center">
-                        <div class="w-14 h-14 rounded-xl bg-amber-50 flex items-center justify-center border border-amber-100 shrink-0">
-                            <i class="fas ${itemIcon} text-amber-700 text-2xl opacity-80"></i>
+                    <div class="bg-white rounded-2xl p-4 flex gap-4 border-2 border-zinc-100 hover:border-black transition-all items-center shadow-xs">
+                        <div class="w-12 h-12 rounded-xl bg-zinc-100 flex items-center justify-center shrink-0">
+                            <i class="fas ${iconClass} text-black text-xl opacity-80"></i>
                         </div>
-                        <div class="flex-1">
-                            <div class="flex justify-between items-center">
-                                <h4 class="font-bold text-amber-950 text-base">${item.name}</h4>
-                                <span class="text-amber-700 font-extrabold text-sm bg-amber-50 px-2.5 py-1 rounded-lg">${item.price} EGP</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-center gap-2">
+                                <h4 class="font-bold text-black text-base truncate">${itemName}</h4>
+                                <span class="text-black font-extrabold text-sm bg-zinc-100 px-2.5 py-1 rounded-lg shrink-0">${item.price} EGP</span>
                             </div>
                         </div>
                     </div>
@@ -179,14 +247,9 @@
         }
 
         // زر العودة
-        backBtn.addEventListener('click', () => {
-            categoriesGrid.classList.remove('hidden');
-            itemsList.classList.add('hidden');
-            backBtn.classList.add('hidden');
-            pageTitle.innerHTML = `<span class="w-1.5 h-6 bg-amber-600 rounded-full"></span> الأقسام الرئيسية`;
-        });
+        backBtn.addEventListener('click', initMenu);
 
-        // تشغيل المنيو فور فتح الصفحة
+        // تشغيل المنيو تلقائياً
         initMenu();
     </script>
 </body>
