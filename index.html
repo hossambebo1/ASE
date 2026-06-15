@@ -16,30 +16,76 @@
         :root {
             font-family: 'Inter', 'Cairo', sans-serif;
         }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
 
-<body class="bg-white text-black antialiased min-h-screen pb-8 transition-colors duration-300">
+<body class="bg-gray-50 text-black antialiased min-h-screen pb-12">
 
-    <header class="bg-black text-white p-6 rounded-b-3xl shadow-xs relative overflow-hidden text-center">
-        <button id="langBtn" onclick="toggleLanguage()"
-            class="absolute top-6 right-6 bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/20 transition-all cursor-pointer">
-            العربية
-        </button>
+    <header
+        class="relative h-56 bg-zinc-950 text-white flex flex-col justify-end p-6 rounded-b-[2.5rem] shadow-md overflow-hidden text-center">
+        <div class="absolute inset-0 bg-black/60 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=600"
+            class="absolute inset-0 w-full h-full object-cover" alt="Cafe Background">
 
-        <div class="mt-4">
+        <div class="relative z-20 flex flex-col items-center">
+            <button id="langBtn" onclick="toggleLanguage()"
+                class="absolute -top-12 right-0 bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/20 transition-all cursor-pointer backdrop-blur-xs">
+                العربية
+            </button>
+
             <span id="statusBadge"
-                class="bg-zinc-800 text-zinc-300 text-xs font-medium px-3 py-1 rounded-full mb-2 inline-block">Open
+                class="bg-emerald-500/80 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2 tracking-wide shadow-xs">Open
                 Now</span>
-            <h1 id="mainTitle" class="text-3xl font-bold tracking-tight">☕ ACE Cafe</h1>
-            <p id="mainDesc" class="text-zinc-400 text-sm mt-1">Specialty Coffee & Premium Drinks</p>
+            <h1 id="mainTitle" class="text-3xl font-bold tracking-tight drop-shadow-md">☕ ACE Cafe</h1>
+            <p id="mainDesc" class="text-zinc-300 text-sm mt-1 font-medium drop-shadow-xs">Specialty Coffee & Premium
+                Drinks</p>
         </div>
     </header>
 
     <main class="max-w-md mx-auto px-4 mt-6">
 
+        <div id="promoSlider" class="relative w-full h-40 bg-black rounded-2xl overflow-hidden shadow-sm mb-6">
+            <div id="sliderWrapper" class="flex w-full h-full transition-transform duration-500 ease-in-out">
+                <div class="w-full h-full shrink-0 relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=600"
+                        class="w-full h-full object-cover" alt="Promo 1">
+                    <div class="absolute bottom-4 left-4 right-4 z-20 text-white">
+                        <p id="slide1Tag"
+                            class="text-xs bg-amber-500 text-black font-bold px-2 py-0.5 rounded-md inline-block mb-1">
+                            Offer</p>
+                        <h3 id="slide1Title" class="text-base font-bold">Buy 1 Get 1 Free on Iced Lattes!</h3>
+                    </div>
+                </div>
+                <div class="w-full h-full shrink-0 relative">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=600"
+                        class="w-full h-full object-cover" alt="Promo 2">
+                    <div class="absolute bottom-4 left-4 right-4 z-20 text-white">
+                        <p id="slide2Tag"
+                            class="text-xs bg-white text-black font-bold px-2 py-0.5 rounded-md inline-block mb-1">New
+                        </p>
+                        <h3 id="slide2Title" class="text-base font-bold">Try our Premium Matcha Blend</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-2 right-4 z-20 flex gap-1.5">
+                <span class="dot w-2 h-2 rounded-full bg-white transition-all"></span>
+                <span class="dot w-2 h-2 rounded-full bg-white/50 transition-all"></span>
+            </div>
+        </div>
+
         <button id="backBtn"
-            class="hidden mb-4 bg-zinc-100 hover:bg-zinc-200 text-black px-4 py-2 rounded-xl font-semibold flex items-center gap-2 transition-all cursor-pointer">
+            class="hidden mb-4 bg-zinc-900 hover:bg-black text-white px-4 py-2.5 rounded-xl font-semibold flex items-center gap-2 transition-all cursor-pointer shadow-xs">
             <i id="backIcon" class="fas fa-chevron-left text-xs"></i> <span id="backText">Back to Main Categories</span>
         </button>
 
@@ -57,7 +103,7 @@
     </main>
 
     <script>
-        // 1. الترجمات الثابتة لعناصر التحكم في المنيو
+        // 1. الترجمات الثابتة لعناصر التحكم والبنرات
         const localize = {
             ar: {
                 status: "مفتوح الآن",
@@ -65,6 +111,10 @@
                 desc: "القهوة المختصة والمشروبات الفاخرة",
                 back: "العودة للأقسام الرئيسية",
                 mainTitle: "الأقسام الرئيسية",
+                slide1Tag: "عرض",
+                slide1Title: "اشتري قطعتين حلويات واحصل على القهوة مجاناً!",
+                slide2Tag: "جديد",
+                slide2Title: "جرب مشروبات الماتشا الفاخرة الآن",
                 categories: {
                     "قهوة تركي": "قهوة تركي",
                     "مشروبات ساخنة": "مشروبات ساخنة",
@@ -81,6 +131,10 @@
                 desc: "Specialty Coffee & Premium Drinks",
                 back: "Back to Main Categories",
                 mainTitle: "Main Categories",
+                slide1Tag: "Offer",
+                slide1Title: "Buy 1 Get 1 Free on Iced Lattes!",
+                slide2Tag: "New",
+                slide2Title: "Try our Premium Matcha Blend",
                 categories: {
                     "قهوة تركي": "Turkish Coffee",
                     "مشروبات ساخنة": "Hot Drinks",
@@ -93,40 +147,25 @@
             }
         };
 
-        // 2. قائمة المنتجات الحقيقية مضافاً إليها الاسم بالإنجليزي
+        // 2. قائمة المنتجات الحقيقية مضافاً إليها الوصف (Description) لكل لغة
         const menuProducts = [
-            { nameAr: "قهوة تركي", nameEn: "Turkish Coffee", price: 35, category: "قهوة تركي" },
-            { nameAr: "قهوة تركي دبل", nameEn: "Double Turkish Coffee", price: 45, category: "قهوة تركي" },
-            { nameAr: "قهوة تركي نوتيلا", nameEn: "Nutella Turkish Coffee", price: 65, category: "قهوة تركي" },
-            { nameAr: "قهوة إيس (ACE)", nameEn: "ACE Turkish Coffee", price: 45, category: "قهوة تركي" },
+            { nameAr: "قهوة تركي", nameEn: "Turkish Coffee", descAr: "بن محوج فاخر مطبوخ بعناية", descEn: "Premium Turkish coffee brewed to perfection", price: 35, category: "قهوة تركي" },
+            { nameAr: "قهوة تركي دبل", nameEn: "Double Turkish Coffee", descAr: "جرعة مضاعفة لعشاق التركي الأصيل", descEn: "Double shot of premium Turkish coffee", price: 45, category: "قهوة تركي" },
 
-            { nameAr: "شاي", nameEn: "Tea", price: 25, category: "مشروبات ساخنة" },
-            { nameAr: "شاي فواكه", nameEn: "Fruits Tea", price: 25, category: "مشروبات ساخنة" },
-            { nameAr: "شاي أخضر", nameEn: "Green Tea", price: 25, category: "مشروبات ساخنة" },
-            { nameAr: "شاي بحليب", nameEn: "Tea with Milk", price: 40, category: "مشروبات ساخنة" },
-            { nameAr: "سحلب ساده", nameEn: "Plain Sahlab", price: 60, category: "مشروبات ساخنة" },
-            { nameAr: "سحلب أوريو", nameEn: "Oreo Sahlab", price: 70, category: "مشروبات ساخنة" },
+            { nameAr: "شاي", nameEn: "Tea", descAr: "شاي أسود فاخر نقي", descEn: "Premium classic black tea", price: 25, category: "مشروبات ساخنة" },
+            { nameAr: "شاي بحليب", nameEn: "Tea with Milk", descAr: "شاي أسود مع حليب طازج مبخر", descEn: "Black tea with fresh steamed milk", price: 40, category: "مشروبات ساخنة" },
 
-            { nameAr: "هوت لاتيه (وسط)", nameEn: "Hot Latte (Medium)", price: 55, category: "اسبريسو ساخن" },
-            { nameAr: "هوت لاتيه (كبير)", nameEn: "Hot Latte (Large)", price: 65, category: "اسبريسو ساخن" },
-            { nameAr: "هوت كراميل لاتيه", nameEn: "Hot Caramel Latte", price: 70, category: "اسبريسو ساخن" },
-            { nameAr: "هوت سبانيش لاتيه", nameEn: "Hot Spanish Latte", price: 75, category: "اسبريسو ساخن" },
-            { nameAr: "أمريكانو", nameEn: "Americano", price: 60, category: "اسبريسو ساخن" },
+            { nameAr: "هوت لاتيه", nameEn: "Hot Latte", descAr: "إسبريسو سينجل مع حليب مبخر كريمي", descEn: "Single espresso with creamy steamed milk", price: 55, category: "اسبريسو ساخن" },
+            { nameAr: "هوت سبانيش لاتيه", nameEn: "Hot Spanish Latte", descAr: "إسبريسو غني مع حليب مكثف محلى", descEn: "Rich espresso with sweetened condensed milk", price: 75, category: "اسبريسو ساخن" },
 
-            { nameAr: "آيس لاتيه", nameEn: "Iced Latte", price: 70, category: "قهوة مثلجة" },
-            { nameAr: "آيس كراميل لاتيه", nameEn: "Iced Caramel Latte", price: 75, category: "قهوة مثلجة" },
-            { nameAr: "آيس موكا", nameEn: "Iced Mocha", price: 85, category: "قهوة مثلجة" },
-            { nameAr: "آيس سبانيش لاتيه", nameEn: "Iced Spanish Latte", price: 90, category: "قهوة مثلجة" },
+            { nameAr: "آيس لاتيه", nameEn: "Iced Latte", descAr: "إسبريسو مثلج مع حليب طازج خفيف", descEn: "Chilled espresso with fresh milk over ice", price: 70, category: "قهوة مثلجة" },
+            { nameAr: "آيس سبانيش لاتيه", nameEn: "Iced Spanish Latte", descAr: "مزيج الإسبريسو المثلج مع الحليب المكثف", descEn: "Espresso blended with sweet condensed milk over ice", price: 90, category: "قهوة مثلجة" },
 
-            { nameAr: "ميلك شيك فانيليا", nameEn: "Vanilla Milkshake", price: 90, category: "ميلك شيك" },
-            { nameAr: "ميلك شيك شيكولاتة", nameEn: "Chocolate Milkshake", price: 95, category: "ميلك شيك" },
-            { nameAr: "ميلك شيك أوريو", nameEn: "Oreo Milkshake", price: 95, category: "ميلك شيك" },
+            { nameAr: "ميلك شيك أوريو", nameEn: "Oreo Milkshake", descAr: "آيس كريم فانيليا مخفوق مع قطع الأوريو", descEn: "Vanilla ice cream blended with Oreo chunks", price: 95, category: "ميلك شيك" },
 
-            { nameAr: "ماتشا كلاسيك", nameEn: "Classic Matcha", price: 110, category: "مشروبات ماتشا" },
-            { nameAr: "ماتشا سولتيد كراميل", nameEn: "Salted Caramel Matcha", price: 120, category: "مشروبات ماتشا" },
+            { nameAr: "ماتشا كلاسيك", nameEn: "Classic Matcha", descAr: "بودرة الماتشا اليابانية مع الحليب المثلج", descEn: "Pure Japanese matcha powder with iced milk", price: 110, category: "مشروبات ماتشا" },
 
-            { nameAr: "آيس كريم فانيليا", nameEn: "Vanilla Ice Cream", price: 50, category: "آيس كريم سوفت" },
-            { nameAr: "آيس كريم شيكولاتة", nameEn: "Chocolate Ice Cream", price: 50, category: "آيس كريم سوفت" }
+            { nameAr: "آيس كريم فانيليا", nameEn: "Vanilla Ice Cream", descAr: "آيس كريم سوفت كريمي بنكهة الفانيليا", descEn: "Creamy soft-serve vanilla ice cream", price: 50, category: "آيس كريم سوفت" }
         ];
 
         const categoryIcons = {
@@ -139,11 +178,10 @@
             "آيس كريم سوفت": "fa-ice-cream"
         };
 
-        // بيبو، هنا غيرنا البداية لتكون إنجليزي الافتراضية
         let currentLang = 'en';
         let activeCategory = null;
 
-        // عناصر واجهة المستخدم
+        // استدعاء عناصر الواجهة
         const htmlTag = document.getElementById('htmlTag');
         const langBtn = document.getElementById('langBtn');
         const statusBadge = document.getElementById('statusBadge');
@@ -156,29 +194,38 @@
         const categoriesGrid = document.getElementById('categoriesGrid');
         const itemsList = document.getElementById('itemsList');
 
+        // عناصر البنر
+        const slide1Tag = document.getElementById('slide1Tag');
+        const slide1Title = document.getElementById('slide1Title');
+        const slide2Tag = document.getElementById('slide2Tag');
+        const slide2Title = document.getElementById('slide2Title');
+        const promoSlider = document.getElementById('promoSlider');
+
         // دالة تبديل اللغة
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'ar' : 'en';
 
-            // تحديث خصائص الاتجاه واللغة في الـ HTML
             htmlTag.setAttribute('lang', currentLang);
             htmlTag.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
 
-            // تحديث نصوص الواجهة الثابتة والزرار
             langBtn.innerText = currentLang === 'en' ? 'العربية' : 'EN';
             statusBadge.innerText = localize[currentLang].status;
             mainTitle.innerText = localize[currentLang].title;
             mainDesc.innerText = localize[currentLang].desc;
             backText.innerText = localize[currentLang].back;
 
-            // تعديل اتجاه سهم الرجوع حسب اللغة
+            // ترجمة نصوص البنر المتحرك
+            slide1Tag.innerText = localize[currentLang].slide1Tag;
+            slide1Title.innerText = localize[currentLang].slide1Title;
+            slide2Tag.innerText = localize[currentLang].slide2Tag;
+            slide2Title.innerText = localize[currentLang].slide2Title;
+
             if (currentLang === 'ar') {
                 backIcon.className = "fas fa-chevron-right text-xs";
             } else {
                 backIcon.className = "fas fa-chevron-left text-xs";
             }
 
-            // إعادة بناء القوائم بناءً على اللغة الجديدة
             if (itemsList.classList.contains('hidden')) {
                 initMenu();
             } else {
@@ -186,11 +233,12 @@
             }
         }
 
-        // بناء الأقسام الرئيسية بالألوان الجديدة (أسود وأبيض)
+        // بناء الأقسام الرئيسية
         function initMenu() {
             itemsList.classList.add('hidden');
             backBtn.classList.add('hidden');
             categoriesGrid.classList.remove('hidden');
+            promoSlider.classList.remove('hidden'); // إظهار البنر في الصفحة الرئيسية
             titleText.innerText = localize[currentLang].mainTitle;
 
             const uniqueCategories = [...new Set(menuProducts.map(p => p.category))];
@@ -210,10 +258,11 @@
             });
         }
 
-        // عرض منتجات القسم باللغة المحددة
+        // عرض المنتجات مع الوصف (Description)
         function showCategoryItems(categoryName) {
             activeCategory = categoryName;
             categoriesGrid.classList.add('hidden');
+            promoSlider.classList.add('hidden'); // إخفاء البنر عند تصفح الأصناف لراحة العين
             itemsList.classList.remove('hidden');
             backBtn.classList.remove('hidden');
 
@@ -225,6 +274,7 @@
 
             filteredItems.forEach(item => {
                 const itemName = currentLang === 'ar' ? item.nameAr : item.nameEn;
+                const itemDesc = currentLang === 'ar' ? item.descAr : item.descEn;
                 const iconClass = categoryIcons[categoryName] || "fa-coffee";
 
                 const itemCard = `
@@ -233,8 +283,11 @@
                             <i class="fas ${iconClass} text-black text-xl opacity-80"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <div class="flex justify-between items-center gap-2">
-                                <h4 class="font-bold text-black text-base truncate">${itemName}</h4>
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <h4 class="font-bold text-black text-base truncate">${itemName}</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5 line-clamp-2">${itemDesc}</p>
+                                </div>
                                 <span class="text-black font-extrabold text-sm bg-zinc-100 px-2.5 py-1 rounded-lg shrink-0">${item.price} EGP</span>
                             </div>
                         </div>
@@ -245,6 +298,23 @@
 
             window.scrollTo({ top: 120, behavior: 'smooth' });
         }
+
+        // تشغيل كود حركة البنر المتحرك (Carousel) تلقائياً كل 4 ثواني
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % 2;
+            sliderWrapper.style.transform = `translateX(${currentLang === 'en' ? '-' : ''}${currentSlide * 100}%)`;
+
+            // تحديث النقط النشطة
+            dots.forEach((dot, index) => {
+                dot.style.opacity = index === currentSlide ? '1' : '0.5';
+                dot.style.width = index === currentSlide ? '16px' : '8px';
+            });
+        }
+        setInterval(nextSlide, 4000);
 
         // زر العودة
         backBtn.addEventListener('click', initMenu);
