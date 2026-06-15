@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو كافيه آيس (ACE)</title>
+    <!-- خط Cairo المميز -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome للـ Categories -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- تضمين Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 antialiased min-h-screen pb-8">
+
+    <!-- الهيدر (Header) -->
+    <header class="bg-amber-950 text-white p-6 rounded-b-3xl shadow-lg relative overflow-hidden text-center">
+        <div class="relative z-20">
+            <span
+                class="bg-emerald-500/20 text-emerald-300 text-xs font-medium px-3 py-1 rounded-full mb-2 inline-block">مفتوح
+                الآن</span>
+            <h1 class="text-3xl font-bold">☕ كافيه آيس (ACE)</h1>
+            <p class="text-gray-200 text-sm mt-1">القهوة المختصة والمشروبات الفاخرة</p>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-md mx-auto px-4 mt-6">
+
+        <!-- زر العودة للأقسام -->
+        <button id="backBtn"
+            class="hidden mb-4 bg-white hover:bg-gray-100 text-amber-950 border border-gray-200 px-4 py-2 rounded-xl shadow-xs font-semibold flex items-center gap-2 transition-all">
+            <i class="fas fa-chevron-right text-xs"></i> العودة للأقسام الرئيسية
+        </button>
+
+        <!-- عنوان الصفحة المتغير -->
+        <h2 id="pageTitle" class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-6 bg-amber-600 rounded-full"></span>
+            الأقسام الرئيسية
+        </h2>
+
+        <!-- حاوية الأقسام الرئيسية (Categories) -->
+        <div id="categoriesGrid" class="grid grid-cols-2 gap-4">
+            <!-- جاري التحميل بالـ JavaScript -->
+        </div>
+
+        <!-- حاوية الأصناف (Items) -->
+        <div id="itemsList" class="hidden flex flex-col gap-3">
+            <!-- جاري العرض بالـ JavaScript عند الضغط -->
+        </div>
+
+    </main>
+
+    <script>
+        // 1. قاعدة بيانات المنتجات الحقيقية المستخرجة من نظام كافيه ACE
+        const menuProducts = [
+            // قسم قهوة تركي
+            { name: "قهوة تركي", price: 35, category: "قهوة تركي", icon: "fa-mug-hot" },
+            { name: "قهوة تركي دبل", price: 45, category: "قهوة تركي", icon: "fa-mug-hot" },
+            { name: "قهوة تركي نوتيلا", price: 65, category: "قهوة تركي", icon: "fa-mug-hot" },
+            { name: "قهوة إيس (ACE)", price: 45, category: "قهوة تركي", icon: "fa-mug-hot" },
+
+            // قسم مشروبات ساخنة
+            { name: "شاي", price: 25, category: "مشروبات ساخنة", icon: "fa-mug-saucer" },
+            { name: "شاي فواكه", price: 25, category: "مشروبات ساخنة", icon: "fa-mug-saucer" },
+            { name: "شاي أخضر", price: 25, category: "مشروبات ساخنة", icon: "fa-mug-saucer" },
+            { name: "شاي بحليب", price: 40, category: "مشروبات ساخنة", icon: "fa-mug-saucer" },
+            { name: "سحلب ساده", price: 60, category: "مشروبات ساخنة", icon: "fa-bowl-food" },
+            { name: "سحلب أوريو", price: 70, category: "مشروبات ساخنة", icon: "fa-bowl-food" },
+            { name: "سحلب مكسرات", price: 70, category: "مشروبات ساخنة", icon: "fa-bowl-food" },
+
+            // قسم اسبريسو ساخن
+            { name: "هوت لاتيه (وسط)", price: 55, category: "اسبريسو ساخن", icon: "fa-coffee" },
+            { name: "هوت لاتيه (كبير)", price: 65, category: "اسبريسو ساخن", icon: "fa-coffee" },
+            { name: "هوت كراميل لاتيه", price: 70, category: "اسبريسو ساخن", icon: "fa-coffee" },
+            { name: "هوت سبانيش لاتيه", price: 75, category: "اسبريسو ساخن", icon: "fa-coffee" },
+            { name: "أمريكانو", price: 60, category: "اسبريسو ساخن", icon: "fa-coffee" },
+            { name: "كابتشينو", price: 60, category: "اسبريسو ساخن", icon: "fa-coffee" },
+            { name: "اسبريسو دبل", price: 50, category: "اسبريسو ساخن", icon: "fa-mug-hot" },
+
+            // قسم قهوة مثلجة
+            { name: "آيس لاتيه", price: 70, category: "قهوة مثلجة", icon: "fa-glass-water" },
+            { name: "آيس كراميل لاتيه", price: 75, category: "قهوة مثلجة", icon: "fa-glass-water" },
+            { name: "آيس موكا", price: 85, category: "قهوة مثلجة", icon: "fa-glass-water" },
+            { name: "آيس سبانيش لاتيه", price: 90, category: "قهوة مثلجة", icon: "fa-glass-water" },
+
+            // قسم ميلك شيك
+            { name: "ميلك شيك فانيليا", price: 90, category: "ميلك شيك", icon: "fa-whiskey-glass" },
+            { name: "ميلك شيك شيكولاتة", price: 95, category: "ميلك شيك", icon: "fa-whiskey-glass" },
+            { name: "ميلك شيك أوريو", price: 95, category: "ميلك شيك", icon: "fa-whiskey-glass" },
+            { name: "ميلك شيك لوتس", price: 95, category: "ميلك شيك", icon: "fa-whiskey-glass" },
+
+            // قسم ماتشا
+            { name: "ماتشا كلاسيك", price: 110, category: "مشروبات ماتشا", icon: "fa-leaf" },
+            { name: "ماتشا سولتيد كراميل", price: 120, category: "مشروبات ماتشا", icon: "fa-leaf" },
+
+            // قسم آيس كريم
+            { name: "آيس كريم فانيليا", price: 50, category: "آيس كريم سوفت", icon: "fa-ice-cream" },
+            { name: "آيس كريم شيكولاتة", price: 50, category: "آيس كريم سوفت", icon: "fa-ice-cream" }
+        ];
+
+        // 2. خريطة الأيقونات المخصصة لكل قسم لتظهر بشكل مميز
+        const categoryIcons = {
+            "قهوة تركي": "fa-mug-hot",
+            "مشروبات ساخنة": "fa-mug-saucer",
+            "اسبريسو ساخن": "fa-coffee",
+            "قهوة مثلجة": "fa-glass-water",
+            "ميلك شيك": "fa-whiskey-glass",
+            "مشروبات ماتشا": "fa-leaf",
+            "آيس كريم سوفت": "fa-ice-cream"
+        };
+
+        // استدعاء عناصر الواجهة
+        const categoriesGrid = document.getElementById('categoriesGrid');
+        const itemsList = document.getElementById('itemsList');
+        const backBtn = document.getElementById('backBtn');
+        const pageTitle = document.getElementById('pageTitle');
+
+        // 3. دالة استخراج الأقسام الفريدة وبنائها في الصفحة تلقائياً
+        function initMenu() {
+            // استخراج الأقسام بدون تكرار
+            const uniqueCategories = [...new Set(menuProducts.map(p => p.category))];
+
+            categoriesGrid.innerHTML = ''; // تنظيف الحاوية
+
+            uniqueCategories.forEach(cat => {
+                const iconClass = categoryIcons[cat] || "fa-utensils"; // أيقونة افتراضية لو مش موجودة
+
+                const catCard = `
+                    <div onclick="showCategoryItems('${cat}')" class="bg-white rounded-2xl p-5 shadow-xs border border-gray-100 flex flex-col items-center justify-center gap-3 text-center hover:border-amber-300 hover:shadow-md transition-all cursor-pointer group">
+                        <i class="fas ${iconClass} text-amber-700 text-4xl group-hover:scale-110 transition-transform"></i>
+                        <h3 class="font-bold text-amber-950 text-sm md:text-base">${cat}</h3>
+                    </div>
+                `;
+                categoriesGrid.innerHTML += catCard;
+            });
+        }
+
+        // 4. دالة عرض أصناف القسم المضغوط عليه
+        function showCategoryItems(categoryName) {
+            categoriesGrid.classList.add('hidden');
+            itemsList.classList.remove('hidden');
+            backBtn.classList.remove('hidden');
+            pageTitle.innerHTML = `<span class="w-1.5 h-6 bg-amber-600 rounded-full"></span> ${categoryName}`;
+
+            // فلترة المنتجات اللي تبع القسم ده بس
+            const filteredItems = menuProducts.filter(p => p.category === categoryName);
+
+            itemsList.innerHTML = ''; // تنظيف القائمة
+
+            filteredItems.forEach(item => {
+                const itemIcon = item.icon || "fa-mug-hot";
+                const itemCard = `
+                    <div class="bg-white rounded-2xl p-4 flex gap-4 shadow-xs border border-gray-100 hover:border-amber-300 transition-all items-center">
+                        <div class="w-14 h-14 rounded-xl bg-amber-50 flex items-center justify-center border border-amber-100 shrink-0">
+                            <i class="fas ${itemIcon} text-amber-700 text-2xl opacity-80"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-amber-950 text-base">${item.name}</h4>
+                                <span class="text-amber-700 font-extrabold text-sm bg-amber-50 px-2.5 py-1 rounded-lg">${item.price} EGP</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                itemsList.innerHTML += itemCard;
+            });
+
+            window.scrollTo({ top: 120, behavior: 'smooth' });
+        }
+
+        // زر العودة
+        backBtn.addEventListener('click', () => {
+            categoriesGrid.classList.remove('hidden');
+            itemsList.classList.add('hidden');
+            backBtn.classList.add('hidden');
+            pageTitle.innerHTML = `<span class="w-1.5 h-6 bg-amber-600 rounded-full"></span> الأقسام الرئيسية`;
+        });
+
+        // تشغيل المنيو فور فتح الصفحة
+        initMenu();
+    </script>
+</body>
+
+</html>
